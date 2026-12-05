@@ -41,7 +41,8 @@
     "format": "biome format --write .",
     "pretest": "pnpm build",
     "test": "vitest run",
-    "smoke": "node scripts/smoke-real-device.mjs"
+    "smoke": "node scripts/smoke-real-device.mjs",
+    "e2e:device": "node scripts/e2e-real-device.mjs"
   },
   "dependencies": {
     "zod": "4.6.7"

@@ -24,7 +24,7 @@ It is an Attest **executor package**: a plug-in a driver verb dispatches to. It 
 | Packed tarball staged and bound in a Shuru VM | Verified: `status` ran in the guest |
 | Session VM reaching the Mac on Shuru | **Not proven end to end yet** |
 | Screenshots in the run report | **Not yet**: size and SHA-256 only |
-| Real viewer and device | Read-only `status` smoke passed, on the Mac itself |
+| Real viewer and device | Passed on a real iPhone (iOS 27, native control), from the Mac: status, launch, wait, list, screenshot, tap with scroll, home, close |
 
 <details><summary>Why screenshots are not attached</summary>
 
@@ -204,7 +204,8 @@ Most failures have a network-setup cause and a Mac or phone cause. Each diagnost
 ```bash
 pnpm install
 pnpm exec tsc --noEmit && pnpm exec biome check . && pnpm test
-IPHONE_CONTROL_URL=http://127.0.0.1:8200/mcp IPHONE_CONTROL_TOKEN=… pnpm smoke   # optional, read-only
+IPHONE_CONTROL_URL=http://127.0.0.1:8200/mcp IPHONE_CONTROL_TOKEN=… pnpm smoke        # optional, read-only
+IPHONE_CONTROL_URL=http://127.0.0.1:8200/mcp IPHONE_CONTROL_TOKEN=… pnpm e2e:device   # optional, reversible: Settings › General, then home
 ```
 
 See [AGENTS.md](AGENTS.md) for layout and conventions.

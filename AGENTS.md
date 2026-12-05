@@ -19,6 +19,13 @@ npm pack --dry-run                               # ships dist, README, CHANGELOG
 `status` only and prints pass/fail. Never extend it to tap, type, launch or
 screenshot a real phone.
 
+`pnpm e2e:device` is the one host-side check that acts: it opens Settings,
+taps "General" (scrolling to it), returns home and closes Settings. It stops
+before acting if the phone is locked and prints step status and raw field
+names only, never values. Keep every step reversible and change no setting;
+anything more belongs on a dedicated test device. Use a named token and remove
+it afterwards.
+
 ## Layout
 
 | Path | Owns |

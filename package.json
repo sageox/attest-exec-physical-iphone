@@ -1,0 +1,59 @@
+{
+  "name": "@sageox/attest-driver-physical-iphone",
+  "version": "0.1.0",
+  "description": "Attest executor package that drives a real iPhone or iPad in BDD scenarios through iphone-control's HTTP MCP endpoint.",
+  "type": "module",
+  "license": "MIT",
+  "author": "SageOx Inc.",
+  "private": true,
+  "keywords": [
+    "attest",
+    "bdd",
+    "iphone",
+    "ipad",
+    "ios",
+    "real-device",
+    "mcp",
+    "iphone-control",
+    "sageox"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sageox/attest-driver-physical-iphone.git"
+  },
+  "engines": {
+    "node": ">=22.15"
+  },
+  "packageManager": "pnpm@10.25.0",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": ["dist", "README.md", "CHANGELOG.md", "LICENSE"],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepack": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "format": "biome format --write .",
+    "pretest": "pnpm build",
+    "test": "vitest run",
+    "smoke": "node scripts/smoke-real-device.mjs"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  },
+  "peerDependencies": {
+    "@sageox/attest": ">=0.1.0 <1.0.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
+    "@sageox/attest": "link:../attest-public",
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0",
+    "vitest": "^5.0.3"
+  }
+}

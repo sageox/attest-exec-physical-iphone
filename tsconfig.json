@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "lib": ["ES2022"],
+    "types": ["node"],
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "declaration": true,
+    "verbatimModuleSyntax": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "outDir": "dist",
+    // The example imports this package by name, as an adopter would. Mapped to
+    // source so it typechecks without a build (and without TS2209, which a
+    // self-reference through the export map hits when the root is ambiguous).
+    "paths": { "@sageox/attest-driver-physical-iphone": ["./src/index.ts"] }
+  },
+  "include": ["src", "tests", "examples", "vitest.config.ts"]
+}

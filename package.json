@@ -4,7 +4,7 @@
   "description": "Attest executor package that drives a real iPhone or iPad in BDD scenarios through iphone-control's HTTP MCP endpoint.",
   "type": "module",
   "license": "MIT",
-  "author": "SageOx Inc.",
+  "author": "SageOx, Inc.",
   "private": true,
   "keywords": [
     "attest",

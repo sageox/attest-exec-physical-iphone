@@ -7,7 +7,7 @@ import type {
   IphoneStatusAction,
   IphoneTerminateAppAction,
   IphoneWaitForAction,
-} from "@sageox/attest-driver-physical-iphone";
+} from "@sageox/attest-exec-physical-iphone";
 
 const SETTINGS = "com.apple.Preferences";
 

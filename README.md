@@ -1,4 +1,4 @@
-# @sageox/attest-driver-physical-iphone
+# @sageox/attest-exec-physical-iphone
 
 Run Attest BDD scenarios on a real iPhone or iPad. A Gherkin step can open an app, tap by text, type, wait for a label and read the screen, on the device your users hold.
 
@@ -55,13 +55,13 @@ The viewer answers only to its own names and addresses. Add another with `--lan-
 ## Attest setup
 
 ```bash
-npm install --save-dev @sageox/attest-driver-physical-iphone
+npm install --save-dev @sageox/attest-exec-physical-iphone
 ```
 
 In `attest.server.ts`:
 
 ```ts
-import { physicalIphoneExecutor } from "@sageox/attest-driver-physical-iphone";
+import { physicalIphoneExecutor } from "@sageox/attest-exec-physical-iphone";
 import { shuruProvider } from "@sageox/attest/backends/shuru";
 
 const app = createAttestApp({
@@ -123,7 +123,7 @@ A driver runs inside the session, so it imports types only and writes actions as
 
 ```ts
 import type { VerbContext } from "@sageox/attest";
-import type { IphoneLaunchAppAction, IphoneWaitForAction } from "@sageox/attest-driver-physical-iphone";
+import type { IphoneLaunchAppAction, IphoneWaitForAction } from "@sageox/attest-exec-physical-iphone";
 
 export const verbs = {
   async openSettings(ctx: VerbContext) {

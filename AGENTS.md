@@ -1,7 +1,7 @@
 # Agent Instructions
 
 Instructions for AI coding agents (and humans) working on
-**`@sageox/attest-driver-physical-iphone`**, an Attest executor package that
+**`@sageox/attest-exec-physical-iphone`**, an Attest executor package that
 drives a real iPhone or iPad through iphone-control's HTTP MCP endpoint.
 
 It runs inside the Attest session VM while the phone hangs off a Mac, so it
@@ -39,7 +39,7 @@ screenshot a real phone.
 - **The token never reaches an outcome.** Not in a message, not in `detail`; the final scrub is a backstop, not the mechanism.
 - **Failures name both causes**, the harness (network, allowlist, secret binding) first when the executor cannot tell ("Failures with two causes", Attest's executor guide).
 - **Public `@sageox/attest` exports only.** If a capability is missing (an evidence writer for a device image), document the gap; do not reach into core internals.
-- **Naming:** in prose this is an "executor package". The glossary reserves "driver" for a project's verb module; the package name was chosen by its owner.
+- **Naming:** in prose this is an "executor package". The glossary reserves "driver" for a project's verb module, which is why the package is `attest-exec-…`, not `attest-driver-…`.
 
 ## Tests
 

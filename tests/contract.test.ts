@@ -29,7 +29,7 @@ describe("physicalIphoneExecutor registration", () => {
       module: manifest.name,
       exportName: "createPhysicalIphoneExecutor",
     });
-    expect(manifest.name).toBe("@sageox/attest-driver-physical-iphone");
+    expect(manifest.name).toBe("@sageox/attest-exec-physical-iphone");
     const factory = (pkg as Record<string, unknown>)[physicalIphoneExecutor.runtime.exportName];
     expect(typeof factory).toBe("function");
     expect(factory).toBe(createPhysicalIphoneExecutor);

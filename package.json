@@ -1,5 +1,5 @@
 {
-  "name": "@sageox/attest-driver-physical-iphone",
+  "name": "@sageox/attest-exec-physical-iphone",
   "version": "0.1.0",
   "description": "Attest executor package that drives a real iPhone or iPad in BDD scenarios through iphone-control's HTTP MCP endpoint.",
   "type": "module",
@@ -19,7 +19,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/sageox/attest-driver-physical-iphone.git"
+    "url": "git+https://github.com/sageox/attest-exec-physical-iphone.git"
   },
   "engines": {
     "node": ">=22.15"

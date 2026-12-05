@@ -1,5 +1,5 @@
 /**
- * `@sageox/attest-driver-physical-iphone`: an Attest executor package that
+ * `@sageox/attest-exec-physical-iphone`: an Attest executor package that
  * drives a real iPhone or iPad through iphone-control's HTTP MCP endpoint
  * (`iphone-control viewer`, on the Mac the phone is attached to).
  *
@@ -104,7 +104,7 @@ export const physicalIphoneExecutor = defineExecutor({
   evidence: {},
   // The session daemon resolves the factory by this export name.
   runtime: {
-    module: "@sageox/attest-driver-physical-iphone",
+    module: "@sageox/attest-exec-physical-iphone",
     exportName: "createPhysicalIphoneExecutor",
   },
   actions: {

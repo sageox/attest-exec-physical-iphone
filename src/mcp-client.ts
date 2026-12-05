@@ -17,7 +17,7 @@ import { SseReader } from "./sse.js";
 
 /** The MCP revision iphone-control's own HTTP tests speak (viewer/mcp.rs). */
 export const PROTOCOL_VERSION = "2025-06-18";
-export const CLIENT_NAME = "@sageox/attest-driver-physical-iphone";
+export const CLIENT_NAME = "@sageox/attest-exec-physical-iphone";
 export const CLIENT_VERSION = "0.1.0";
 
 // A full-screen screenshot comes back as a JPEG scaled to points (a few hundred

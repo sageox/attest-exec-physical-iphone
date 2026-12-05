@@ -1,5 +1,5 @@
 import { createAttestApp, defineSurface } from "@sageox/attest";
-import { physicalIphoneExecutor } from "@sageox/attest-driver-physical-iphone";
+import { physicalIphoneExecutor } from "@sageox/attest-exec-physical-iphone";
 import { shuruProvider } from "@sageox/attest/backends/shuru";
 
 // The Mac the phone is attached to, running `iphone-control viewer --lan`. A

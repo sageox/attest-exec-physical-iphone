@@ -212,4 +212,4 @@ See [AGENTS.md](AGENTS.md) for layout and conventions.
 
 ## License
 
-MIT, SageOx Inc.
+MIT © 2026 SageOx, Inc. See [LICENSE](LICENSE).

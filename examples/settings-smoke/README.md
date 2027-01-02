@@ -10,16 +10,19 @@ Opens Settings on a real iPhone and checks that the General row appears. It chan
 
 ## Run it
 
-On the Mac: `iphone-control viewer --lan`, and a token from `iphone-control viewer token add attest`. Then, from the package root (the app file imports `dist/`):
+On the Mac the phone is attached to: `iphone-control viewer`, and a token from `iphone-control viewer token add attest`. Then, from the package root, install the package in an empty project beside the example:
 
 ```bash
-pnpm build
-export IPHONE_MAC_HOST=phone-mac.example.com IPHONE_CONTROL_TOKEN=…
-pnpm exec attest compile --app examples/settings-smoke
-pnpm exec attest exec --app examples/settings-smoke
+archive="$(pwd)/$(npm pack --silent | tail -1)" example="$(pwd)/examples/settings-smoke"
+cd "$(mktemp -d)" && npm init -y && npm pkg set type=module
+npm install @sageox/attest "$archive"
+cp -R "$example" settings-smoke
+export IPHONE_CONTROL_TOKEN=…
+npx attest compile --app settings-smoke
+npx attest exec --app settings-smoke
 ```
 
-It is not run by the test suite: it needs a phone, a Mac the session can reach, and Shuru.
+It is not run by the test suite: it needs a phone attached to this Mac.
 
 <details><summary>What you'll see</summary>
 

@@ -1,10 +1,10 @@
 import { createAttestApp, defineSurface } from "@sageox/attest";
 import { physicalIphoneExecutor } from "@sageox/attest-exec-physical-iphone";
-import { shuruProvider } from "@sageox/attest/backends/shuru";
+import { hostSessionProvider } from "@sageox/attest/backends/host";
 
-// The Mac the phone is attached to, running `iphone-control viewer --lan`. A
-// name the session can resolve: Shuru uses a public resolver, so not `.local`.
-const MAC_HOST = process.env.IPHONE_MAC_HOST ?? "phone-mac.example.com";
+// The session runs on the Mac the phone is attached to, beside
+// `iphone-control viewer`, so nothing leaves the machine.
+const VIEWER = process.env.IPHONE_CONTROL_URL ?? "http://127.0.0.1:8200/mcp";
 
 const app = createAttestApp({
   project: {
@@ -25,11 +25,9 @@ const app = createAttestApp({
   personas: "personas.md",
   evidence: { runsRoot: ".attest/runs", cacheRoot: ".attest/cache" },
   session: {
-    env: { IPHONE_CONTROL_URL: `https://${MAC_HOST}:8200/mcp` },
-    // Bound below: Shuru keeps the real value out of the VM and adds it to
-    // requests to MAC_HOST only.
+    env: { IPHONE_CONTROL_URL: VIEWER },
+    // Read from this Mac's environment and masked in the run's output.
     secretNames: ["IPHONE_CONTROL_TOKEN"],
-    allowHosts: [MAC_HOST],
   },
 });
 
@@ -39,10 +37,6 @@ app.registerDrivers({
   root: new URL("./acceptance/drivers/phone/", import.meta.url),
 });
 app.registerExecutor(physicalIphoneExecutor);
-app.useSessionProvider(
-  shuruProvider({
-    secrets: { IPHONE_CONTROL_TOKEN: { env: "IPHONE_CONTROL_TOKEN", hosts: [MAC_HOST] } },
-  }),
-);
+app.useSessionProvider(hostSessionProvider({ name: "physical-iphone (this Mac)" }));
 
 export default app;

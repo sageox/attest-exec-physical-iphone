@@ -39,6 +39,9 @@ export function resources(env: Record<string, string>): SessionResources {
       throw new MissingSessionResourceError(name);
     },
     env,
+    // This executor attaches no files and mints no secrets.
+    evidence: { write: async () => undefined },
+    secrets: { learn: () => undefined },
   };
 }
 

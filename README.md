@@ -4,13 +4,11 @@ Run Attest BDD scenarios on a real iPhone or iPad. A Gherkin step can open an ap
 
 ```mermaid
 flowchart LR
-  subgraph vm [Attest session VM]
+  subgraph mac [Mac with the phone]
     V[Driver verb] -->|dispatch| X[physical-iphone executor]
+    X -->|"MCP, bearer token"| W["iphone-control viewer /mcp"]
+    W --> D[iphone-control daemon]
   end
-  subgraph mac [Mac]
-    W["iphone-control viewer /mcp"] --> D[iphone-control daemon]
-  end
-  X -->|"MCP over HTTPS, bearer token"| W
   D -->|"USB or Wi-Fi"| P[iPhone or iPad]
 ```
 
@@ -21,6 +19,7 @@ It is an Attest **executor package**: a plug-in a driver verb dispatches to. It 
 | Piece | State |
 |---|---|
 | Actions, diagnostics, TLS pin, token masking | Built; tested against a fake viewer |
+| Example on this Mac, with Attest's host backend | Passes against a fake viewer |
 | Packed tarball staged and bound in a Shuru VM | Verified: `status` ran in the guest |
 | Session VM reaching the Mac on Shuru | **Not proven end to end yet** |
 | Screenshots in the run report | **Not yet**: size and SHA-256 only |
@@ -37,7 +36,7 @@ It is an Attest **executor package**: a plug-in a driver verb dispatches to. It 
 ## Requirements
 
 - A Mac with [iphone-control](https://github.com/Derrors/iphone-control) 0.3.8 or later, set up for the phone.
-- `@sageox/attest` 0.1 or later, with a backend that stages executor packages (Shuru does), and Node 22.15+.
+- Node 22.15+, and `@sageox/attest` 0.5.4 or later to run on the Mac itself. In a Shuru VM, 0.1 or later.
 - **A dedicated test device is strongly recommended.** Results carry what the screen shows, and `status` names the device and its foreground app.
 
 ## Mac setup
@@ -45,12 +44,9 @@ It is an Attest **executor package**: a plug-in a driver verb dispatches to. It 
 ```bash
 brew install derrors/tap/iphone-control
 iphone-control setup                        # pair, Developer Mode, WebDriverAgent
-iphone-control viewer --lan                 # serves /mcp on port 8200, HTTPS on the LAN
+iphone-control viewer                       # serves /mcp on this Mac, port 8200
 iphone-control viewer token add attest      # a token that may operate (not --read-only)
-iphone-control service status               # the viewer certificate's SHA-256 fingerprint
 ```
-
-The viewer answers only to its own names and addresses. Add another with `--lan-host <name>`.
 
 ## Attest setup
 
@@ -62,17 +58,30 @@ In `attest.server.ts`:
 
 ```ts
 import { physicalIphoneExecutor } from "@sageox/attest-exec-physical-iphone";
-import { shuruProvider } from "@sageox/attest/backends/shuru";
+import { hostSessionProvider } from "@sageox/attest/backends/host";
 
 const app = createAttestApp({
   // ...project, compiler, personas...
   session: {
-    env: { IPHONE_CONTROL_URL: "https://phone-mac.example.com:8200/mcp" },
+    env: { IPHONE_CONTROL_URL: "http://127.0.0.1:8200/mcp" },
     secretNames: ["IPHONE_CONTROL_TOKEN"],
-    allowHosts: ["phone-mac.example.com"],
   },
 });
 app.registerExecutor(physicalIphoneExecutor);
+app.useSessionProvider(hostSessionProvider({ name: "physical-iphone (this Mac)" }));
+```
+
+Export the token before `attest exec`. Scenarios take turns on the phone, and run as you, with your network: this backend is no sandbox.
+
+<details><summary>Running the session in a Shuru VM instead</summary>
+
+Start the viewer with `--lan` (HTTPS on your network; add names with `--lan-host <name>`), then:
+
+```ts
+import { shuruProvider } from "@sageox/attest/backends/shuru";
+
+// session: { env: { IPHONE_CONTROL_URL: "https://phone-mac.example.com:8200/mcp" },
+//   secretNames: ["IPHONE_CONTROL_TOKEN"], allowHosts: ["phone-mac.example.com"] }
 app.useSessionProvider(
   shuruProvider({
     secrets: {
@@ -82,7 +91,9 @@ app.useSessionProvider(
 );
 ```
 
-Export the token on the host before `attest exec`. The executor reads both values from the session's environment, never the host's.
+`iphone-control service status` prints the certificate's fingerprint. VM to Mac is **not proven end to end yet**.
+
+</details>
 
 <details><summary>Config fields</summary>
 
@@ -105,7 +116,8 @@ The viewer serves a self-signed certificate unless you give it one. Pick how the
 
 | Setup | Set | Notes |
 |---|---|---|
-| Token bound as a Shuru secret (above) | no `tlsFingerprint` | Shuru's proxy terminates TLS for bound hosts, so a pin cannot match there |
+| Viewer on this Mac over `http://127.0.0.1` (above) | nothing | Nothing leaves the Mac |
+| Token bound as a Shuru secret | no `tlsFingerprint` | Shuru's proxy terminates TLS for bound hosts, so a pin cannot match there |
 | Session talks to the viewer directly | `tlsFingerprint` | Refused on mismatch before any byte is sent |
 | Viewer with a trusted certificate | nothing | `--tls-cert`/`--tls-key`, e.g. from mkcert or `tailscale cert` |
 
